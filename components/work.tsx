@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CloudSun, ArrowUpRight, Orbit, Coins } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { projects } from "./data";
+import { Stack } from "./stack";
 type Project = (typeof projects)[number];
 export function Cover({ slug }: { slug: string }) {
   return (
@@ -19,29 +20,24 @@ export function Cover({ slug }: { slug: string }) {
       )}
       {slug === "weather" && (
         <div className="phone">
-          <i />
-          Manila
-          <CloudSun />
-          <strong>29°</strong>Partly cloudy
-          <div>
-            Now　　 2 PM　　 3 PM
-            <br />
-            29°　　　 30°　　　 28°
-          </div>
+          <Image
+            src="/gallery/forecast.webp"
+            width={800}
+            height={1700}
+            alt=""
+          />
         </div>
       )}
       {slug === "himaware" && (
         <Image src="/sunflower.png" width={580} height={300} alt="" />
       )}
-      {slug === "hulog" && (
-        <>
-          <Coins /> Hulog
-        </>
-      )}
-      {slug === "kiddiepod" && (
-        <>
-          <Orbit /> KiddiePod
-        </>
+      {(slug === "hulog" || slug === "kiddiepod") && (
+        <Image
+          src={"/gallery/" + (slug === "hulog" ? "goal" : "library") + ".webp"}
+          width={1280}
+          height={820}
+          alt=""
+        />
       )}
     </div>
   );
@@ -57,6 +53,7 @@ export function Grid({ items }: { items: Project[] }) {
             <ArrowUpRight />
           </h3>
           <p>{p.summary}</p>
+          <Stack items={p.stack.slice(0, 3)} compact />
         </Link>
       ))}
     </div>

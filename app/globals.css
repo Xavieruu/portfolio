@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 :root {
   --bg: #fcfcfd;
   --ink: #14161a;
@@ -55,8 +55,7 @@ h3 {
 }
 p,
 small,
-footer,
-.skill {
+footer {
   color: var(--muted);
 }
 p {
@@ -269,48 +268,14 @@ footer {
 }
 .phone {
   position: absolute;
-  top: 7cqw;
-  width: 44%;
-  padding: 7cqw 1cqw 4cqw;
-  background: linear-gradient(#2463bf, #97caff);
-  border: 1.1cqw solid #16202e;
+  top: 6cqw;
+  width: 46%;
+  overflow: hidden;
+  border: 1.2cqw solid #182338;
+  border-radius: 5cqw;
   box-shadow:
-    0 0 0 0.4cqw #8195aa,
+    0 0 0 0.35cqw #899cb2,
     0 3cqw 6cqw #18358555;
-  border-radius: 6cqw;
-  color: white;
-  text-align: center;
-  font: 500 2.8cqw "Inter Variable";
-  letter-spacing: -0.02em;
-}
-.phone i {
-  position: absolute;
-  top: 1.5cqw;
-  left: 47%;
-  width: 2cqw;
-  height: 2cqw;
-  background: #152234;
-  border-radius: 50%;
-}
-.phone svg {
-  width: 12cqw;
-  height: 12cqw;
-  margin: 2cqw auto 0;
-  stroke-width: 1.5;
-}
-.phone strong {
-  display: block;
-  font-size: 11cqw;
-  font-weight: 450;
-  line-height: 1.1;
-}
-.phone div {
-  font-size: 2cqw;
-  margin: 3cqw 1cqw;
-  padding: 2cqw 0;
-  background: #ffffff24;
-  line-height: 2;
-  border-radius: 2cqw;
 }
 .himaware {
   background: #fff1bc;
@@ -337,15 +302,6 @@ footer {
 }
 .split p:first-child {
   margin-top: 0;
-}
-.skill {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  padding: 9px 0;
-}
-.skill b {
-  font-weight: 550;
-  color: var(--ink);
 }
 .row {
   justify-content: space-between;
@@ -466,9 +422,7 @@ article {
   .split h2 {
     margin-bottom: 24px;
   }
-  .skill {
-    grid-template-columns: 37% 1fr;
-  }
+
   .calendar {
     gap: 2px;
   }
@@ -492,5 +446,199 @@ article {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.skills > div {
+  margin-top: 22px;
+}
+.skills h4 {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.stack,
+.stack li,
+.strip,
+.thumbs,
+.gallery-nav,
+.gallery-nav button {
+  display: flex;
+  align-items: center;
+}
+.stack {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stack li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 9px;
+  padding: 9px 13px;
+  font-size: 15px;
+  font-weight: 510;
+}
+.stack.compact {
+  margin-top: 15px;
+  color: var(--muted);
+  gap: 16px;
+}
+.compact li {
+  font-size: 13px;
+  border: 0;
+  gap: 6px;
+  padding: 0;
+}
+.detail h2 + .stack {
+  margin: 22px 0;
+}
+.features {
+  list-style: disc;
+  padding-left: 21px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 17px;
+  max-width: 64ch;
+}
+.features li {
+  margin-top: 12px;
+  padding-left: 5px;
+}
+.features li::marker {
+  color: var(--blue);
+}
+.gallery {
+  margin: 32px 0 50px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  background: var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.stage > svg,
+.viewer > button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border-radius: 50%;
+  padding: 10px;
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: 0 2px 12px #0002;
+}
+.portrait .stage {
+  background: linear-gradient(135deg, #bdddff, #83a7df);
+  padding: 22px 0;
+}
+.portrait .stage img {
+  height: min(62vh, 530px);
+  width: auto;
+  max-width: 82%;
+  object-fit: contain;
+  border-radius: 26px;
+  border: 5px solid #182238;
+  box-shadow: 0 12px 20px #18358538;
+}
+.strip {
+  justify-content: space-between;
+  margin: 16px 0;
+  gap: 12px;
+}
+.thumbs {
+  gap: 10px;
+  min-width: 0;
+}
+.thumbs button {
+  overflow: hidden;
+  border-radius: 7px;
+  width: clamp(36px, 12vw, 84px);
+  aspect-ratio: 1.56;
+}
+.thumbs img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: top;
+}
+.portrait .thumbs button {
+  width: clamp(30px, 9vw, 40px);
+  aspect-ratio: 0.72;
+}
+.thumbs [aria-pressed="true"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.gallery-nav {
+  gap: 10px;
+  flex: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  justify-content: center;
+}
+.gallery figcaption {
+  font-weight: 550;
+}
+.detail .gallery small {
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 14px;
+}
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  text-align: center;
+  overflow: auto;
+  padding: 54px 12px 22px;
+}
+.viewer img {
+  margin: auto;
+  max-height: 72dvh;
+  object-fit: contain;
+  width: auto;
+}
+.viewer .gallery-nav {
+  justify-content: center;
+  margin: 14px 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 440px) {
+  .gallery-nav {
+    gap: 5px;
+  }
+  .gallery-nav button {
+    width: 34px;
+    height: 34px;
+  }
+  .stack li {
+    font-size: 14px;
+  }
+  .compact li {
+    font-size: 12px;
+  }
+  .thumbs {
+    gap: 7px;
+  }
+  .stage > svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
   }
 }

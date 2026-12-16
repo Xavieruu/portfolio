@@ -1,3 +1,4 @@
+import { Skills } from "../components/stack";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { projects, credentials, email, resume } from "../components/data";
@@ -60,16 +61,7 @@ export default function Home() {
             <Link href="/projects/hulog">Hulog</Link>.
           </p>
           <h3>Technical skills</h3>
-          {[
-            ["Web", "HTML, CSS, JavaScript, React, Next.js"],
-            ["Mobile", "Flutter, Dart, Java, Android Studio"],
-            ["Data & tools", "Firebase, SQL Server, SQLite, Git"],
-          ].map(([l, v]) => (
-            <div className="skill" key={l}>
-              <b>{l}</b>
-              {v}
-            </div>
-          ))}
+          <Skills />
         </div>
       </section>
       <section className="split" id="certificates">
